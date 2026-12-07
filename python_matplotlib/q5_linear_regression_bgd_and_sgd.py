@@ -63,15 +63,12 @@ def SGD(X, Y, lr, epochs):
         history.append(cost(X, Y, w, b))
     return w, b, history
 
-CSV_PATH = ""
-FEATURE = None   # e.g. "Glucose"; None uses first non-target feature
-TARGET = None    # e.g. "BMI"; None uses final column
-X = [1, 2, 3, 4, 5]
-Y = [2, 4, 6, 8, 10]
+CSV_PATH = "iris_binary_dataset.csv"
+FEATURE = "sepal_length"
+TARGET = "petal_length"
+
 if CSV_PATH:
     header, _ = read_csv(CSV_PATH)
-    TARGET = TARGET or header[-1]
-    FEATURE = FEATURE or next(h for h in header if h != TARGET and h.lower() != "id")
     X, Y = load_data(CSV_PATH, TARGET, [FEATURE])
     X = [x[0] for x in X]
     Y = [float(y) for y in Y]

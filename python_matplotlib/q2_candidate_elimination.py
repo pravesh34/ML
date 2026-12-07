@@ -108,19 +108,17 @@ def candidate_elimination(rows, domains):
                                 for s in specific)], True)
     return specific, general
 
-CSV_PATH = ""          # e.g. "data.csv"; blank uses X and Y below
-TARGET = None
-FEATURES = None
-POSITIVE = "Yes"
-X = [["Sunny", "Warm", "Strong"], ["Sunny", "Cold", "Strong"],
-     ["Rainy", "Warm", "Weak"], ["Sunny", "Warm", "Weak"],
-     ["Rainy", "Cold", "Strong"], ["Sunny", "Cold", "Weak"]]
-Y = ["Yes", "Yes", "No", "Yes", "No", "Yes"]
+CSV_PATH = "iris_binary_dataset.csv"
+TARGET = "species"
+FEATURES = ["sepal_length", "sepal_width", "petal_length", "petal_width"]
+TEST_CSV = ""
+
 if CSV_PATH:
     header, _ = read_csv(CSV_PATH)
     TARGET = TARGET or header[-1]
     FEATURES = FEATURES or [h for h in header if h != TARGET and h.lower() != "id"]
     X, Y = load_data(CSV_PATH, TARGET, FEATURES, numeric=False)
+POSITIVE = "versicolor"
 
 rows = [(x, y == POSITIVE) for x, y in zip(X, Y)]
 domains = [sorted(set(col)) for col in zip(*X)]

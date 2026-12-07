@@ -84,6 +84,7 @@ if CSV_PATH:
     TARGET = TARGET or header[-1]
     FEATURES = FEATURES or [h for h in header if h != TARGET and h.lower() != "id"]
     X, Y = load_data(CSV_PATH, TARGET, FEATURES, numeric=False)
+POSITIVE = "versicolor"
 
 h = find_s(X, Y, POSITIVE)
 print("Hypothesis:", None if h is None else tuple(h.tolist()))

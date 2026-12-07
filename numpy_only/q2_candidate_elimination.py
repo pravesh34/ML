@@ -121,6 +121,7 @@ if CSV_PATH:
     TARGET = TARGET or header[-1]
     FEATURES = FEATURES or [h for h in header if h != TARGET and h.lower() != "id"]
     X, Y = load_data(CSV_PATH, TARGET, FEATURES, numeric=False)
+POSITIVE = "versicolor"
 
 rows = [(x, y == POSITIVE) for x, y in zip(X, Y)]
 domains = [np.unique(X[:, j]).tolist() for j in range(X.shape[1])]

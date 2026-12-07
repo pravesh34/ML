@@ -76,19 +76,17 @@ def find_s(X, Y, positive):
             h = tuple(x) if h is None else generalize(h, x)
     return h
 
-CSV_PATH = ""          # e.g. "data.csv"; blank uses X and Y below
-TARGET = None
-FEATURES = None
-POSITIVE = "Yes"
-X = [["Sunny", "Warm", "Strong"], ["Sunny", "Cold", "Strong"],
-     ["Rainy", "Warm", "Weak"], ["Sunny", "Warm", "Weak"],
-     ["Rainy", "Cold", "Strong"], ["Sunny", "Cold", "Weak"]]
-Y = ["Yes", "Yes", "No", "Yes", "No", "Yes"]
+CSV_PATH = "iris_binary_dataset.csv"
+TARGET = "species"
+FEATURES = ["sepal_length", "sepal_width", "petal_length", "petal_width"]
+TEST_CSV = ""
+
 if CSV_PATH:
     header, _ = read_csv(CSV_PATH)
     TARGET = TARGET or header[-1]
     FEATURES = FEATURES or [h for h in header if h != TARGET and h.lower() != "id"]
     X, Y = load_data(CSV_PATH, TARGET, FEATURES, numeric=False)
+POSITIVE = "versicolor"
 
 h = find_s(X, Y, POSITIVE)
 print("Hypothesis:", h)
